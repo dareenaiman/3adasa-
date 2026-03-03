@@ -1,0 +1,352 @@
+<section class="hero-sec  text-center text-white d-flex align-items-center">
+  <div class="bg-grid position-absolute top-0 start-0 w-100 h-100"></div>
+  <div class="container ">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 z-1">
+        <div class="badge bg-warning bg-opacity-10 mb-3 px-3 py-2 rounded-pill">
+
+          <span class="text-white fw-bold">مرحباً بك في عدسة</span>
+        </div>
+
+        <div class="mx-auto w-75">
+          <h1 class="display-3 fw-bold mb-4">
+            اكتشف
+            <span class="text-warning">فن</span>
+            <br>
+            التصوير الفوتوغرافي
+          </h1>
+          <h4 class="fw-medium text-secondary mb-5">
+          انغمس في أسرار المحترفين ونصائح عملية لتطوير مهاراتك في
+          <br> التصوير.
+        </h4>
+        </div>
+        
+
+        <div class="d-flex justify-content-center gap-3">
+          <button class="btn  btn-lg rounded-pill text-white small gradient-orange btn-hover px-4">
+            استكشف المقالات
+          <i class="fa-solid fa-arrow-left-long fa-sm"></i>
+          </button>
+          <button class="btn btn-outline-secondary btn-lg rounded-pill text-white px-4">
+          <i class="fa-solid fa-circle-info fa-sm"></i>
+            اعرف المزيد
+          
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 justify-content-center w-50 mx-auto">
+      @for (item of stats; track item.label) {
+        <div class="col-6 col-md-3">
+          <div class="card hero-card rounded-4 text-white h-auto p-3">
+            <div>
+              <i [class]="item.icon" class="fa-xl fa-solid txt-orange mb-2"></i>
+              <h3 class="fw-bold txt-orange">{{ item.number }}</h3>
+              <p class="text-secondary small m-0">{{ item.label }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+
+  </div>
+</section>
+
+
+<section class="py-5 position-relative overflow-hidden">
+  <div class="container position-relative ">
+    
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-end mb-5 gap-3">
+      <div>
+        <div class="d-flex align-items-center gap-2  bg-warning bg-opacity-10 p-2 w-25 rounded-5  mb-3">
+          <span class="pulse-dot"></span>
+          <span class="txt-orange small fw-bold">مميز</span>
+        </div>
+
+
+        <h2 class="display-5 fw-bold text-white mb-2">مقالات مختارة</h2>
+        <p class="text-secondary mb-0">محتوى منتقى لبدء رحلة تعلمك</p>
+      </div>
+      
+      <a routerLink="/blog" class="btn gradient-orange text-white rounded-3 px-4 py-2 fw-bold d-flex align-items-center gap-2 btn-hover">
+        عرض الكل
+        <i class="fa-solid fa-arrow-left fa-sm"></i>
+      </a>
+      
+    </div> 
+
+    <div class="d-flex flex-column gap-5">
+      @for (post of featuredPosts; track post.id) {
+        
+        <div class="card text-white border-card overflow-hidden rounded-4 ">
+          <a [routerLink]="['/blog', post.slug]">
+            <div class="row g-0">
+              
+              <div class="col-md-6 position-relative overflow-hidden img-wrapper">
+                <img [src]="post.image" [alt]="post.title" class="img-fluid w-100 h-100 object-fit-cover">
+                
+                <div class="img-gradient"></div>
+                
+                <div class="position-absolute top-0 end-0 p-3 z-2">
+                  <span class="badge gradient-orange text-white text-dark px-3 py-2 rounded-pill shadow-sm d-flex align-items-center gap-1">
+                    <i class="fa-solid fa-star  fa-xs"></i> مميز
+                  </span>
+                </div>
+              </div>
+              
+              <div class="col-md-6 d-flex flex-column justify-content-center p-4 p-lg-5">
+                
+                <div class="d-flex align-items-center gap-3 mb-4">
+                  <span class="badge bg-warning bg-opacity-10 txt-orange border border-warning rounded-pill px-3 py-2">
+                    {{ post.category }}
+                  </span>
+                  <small class="text-secondary d-flex align-items-center gap-1">
+                    <i class="fa-regular fa-clock fa-xs"></i> {{ post.readTime }}
+                  </small>
+                </div>
+                
+                <h3 class=" fw-bold text-white mb-3 article-title display-6 fs-3">
+                  {{ post.title }}
+                </h3>
+                <p class="text-secondary mb-4 pb-2">
+                  {{ post.excerpt }}
+                </p>
+                
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="position-relative">
+                      <img [src]="post.author.avatar" [alt]="post.author.name" class="rounded-circle border border-2 border-dark" width="50">
+                      <span class="position-absolute bottom-0 start-0 p-1 gradient-orange border border-dark w-25 h-25 rounded-circle"></span>
+                    </div>
+                    <div>
+                      <h6 class="mb-0 text-white fw-bold">{{ post.author.name }}</h6>
+                      <small class="text-secondary" style="font-size: 0.75rem;">{{ post.date }}</small>
+                    </div>
+                  </div>
+                  
+                  <span class="txt-orange fw-bold d-flex align-items-center gap-2 read-more-text">
+                    اقرأ المقال <i class="fa-solid fa-arrow-left-long fa-sm"></i>
+                  </span>
+                  
+                </div>
+
+              </div>
+            </div>
+          </a>
+        </div>
+
+      }
+    </div> 
+
+  </div>
+</section>
+
+
+<section class="py-5 bg-darker position-relative border-top border-bottom border-category">
+  <div class="container">
+    
+    <div class="text-center mb-5">
+      <div class="d-inline-flex align-items-center bg-warning p-2 bg-opacity-10 border-warning border rounded-5 gap-2 mb-3">
+        <span class="pulse-dot"></span>
+        <span class="txt-orange small fw-bold">التصنيفات</span>
+      </div>
+      <h2 class="display-5 fw-bold text-white mb-2">استكشف حسب الموضوع</h2>
+      <p class="text-secondary mx-auto" >اعثر على محتوى مصمم حسب اهتماماتك</p>
+    </div>
+
+    <div class="row g-4">
+      
+      @for (cat of siteData.categories; track cat.name) {
+        
+        <div class="col-6 col-md-3">
+          <a [routerLink]="['/blog']" [queryParams]="{ category: cat.name }" class="text-decoration-none category-box d-block position-relative rounded-4 p-4 overflow-hidden h-100 border border-category">
+            
+            <div class=" position-absolute inset-0 opacity-0"></div>
+            
+            <div class="position-relative z-1 text-center text-md-end">
+
+              
+              
+              <div class="arrow-icon position-absolute top-0 start-0 rounded-circle d-flex align-items-center justify-content-center opacity-0">
+                <i class="fa-solid fa-angle-left fa-xs"></i>
+              </div>
+
+              <div class="icon-content d-inline-flex align-items-center justify-content-center rounded-3 mb-3">
+                <i [class]="cat.icon" class="fs-4 txt-orange"></i>
+              </div>
+              
+              <h3 class="fs-5 fw-bold text-white mb-1 ">{{ cat.name }}</h3>
+              <p class="text-secondary small mb-0 ">{{ cat.count }} مقالات</p>
+
+              
+            </div>
+            
+          </a>
+        </div>
+        
+      }
+
+    </div>
+  </div>
+</section>
+
+
+
+<section class="py-5 latest-sec position-relative overflow-hidden">
+  
+  <div class="brightness position-absolute t-l"></div>
+  <div class="brightness position-absolute b-r"></div>
+  
+  <div class="container position-relative ">
+    
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-end mb-5 gap-4">
+      
+      <div class="text-end w-100" >
+         <div class=" p-2 border bg-warning bg-opacity-10 border-warning rounded-5 mb-3 d-inline-flex align-items-center gap-2">
+          <div class="dots-wrapper d-flex gap-1">
+            
+            <span class="pulse-dot"></span>
+          </div>
+          <span class="txt-orange small fw-bold">الأحدث</span>
+          
+        </div>
+
+        <h2 class="display-4 fw-bold text-white mb-2">أحدث المقالات</h2>
+        <p class="text-secondary mb-0 fs-5">محتوى جديد طازج من المطبعة</p>
+      </div>
+      
+      <a routerLink="/blog" class="txt-orange fw-bold d-flex align-items-center gap-2 arrow-hover flex-shrink-0">
+        
+         عرض جميع المقالات
+      <i class="fa-solid fa-arrow-left-long fa-xs"></i>
+        </a>
+    </div>
+
+    <div class="row g-4" >
+      
+      @for (post of recentPosts; track post.id) {
+        
+        <div class="col-md-6 col-lg-4">
+          <div class="card  text-white  h-100 latest-card">
+            
+            <a [routerLink]="['/blog', post.slug]" class=" text-white d-flex flex-column h-100">
+              
+              <div class="position-absolute top-0 end-0 p-3 z-2">
+                  <span class="badge bg-black bg-opacity-75 text-white rounded-pill px-3 py-2 fw-normal">
+                    {{ post.category }}
+                  </span>
+                </div>
+
+              <div class="position-relative overflow-hidden card-img-wrapper rounded-top-4">
+                <img [src]="post.image" [alt]="post.title" class="img-fluid w-100 object-fit-cover" >
+                
+                
+              </div>
+
+              <div class="card-body d-flex flex-column p-4 text-end">
+                
+                <div class="d-flex align-items-center gap-2 text-secondary small mb-3 justify-content-start">
+                  <span class="d-flex align-items-center gap-1">
+                    <i class="fa-regular fa-clock fa-xs"></i>
+                    {{ post.readTime }}
+                     
+                  </span>
+                  
+                  <span>{{ post.date }}</span>
+                  
+                  
+                </div>
+                
+                <h4 class="card-title fw-bold mb-3 article-title " >
+                  {{ post.title }}
+                </h4>
+                
+                <p class="card-text text-secondary mb-4" >
+                  {{ post.excerpt }}
+                </p>
+
+                <div class="mt-auto pt-4 border-top border-gray d-flex justify-content-between align-items-center">
+                  
+
+
+                  <div class="d-flex align-items-center gap-3">
+                    
+                    <img [src]="post.author.avatar" [alt]="post.author.name" class="rounded-circle border border-secondary" width="45" height="45">
+                  <div class="text-end">
+                      <h6 class="mb-0 text-white fw-bold" >{{ post.author.name }}</h6>
+                      <small class="text-secondary" >{{ post.author.role }}</small>
+                    </div>
+                  </div>
+                  <div class="article-btn d-flex align-items-center justify-content-center rounded-circle">
+                    <i class="fa-solid fa-chevron-left fa-xs txt-orange"></i>
+                  </div>                  
+                </div>
+
+              </div>
+            </a>
+            
+          </div>
+        </div>
+
+      }
+
+    </div>
+  </div>
+</section>
+
+
+<section class="py-5 position-relative overflow-hidden border-top border-gray">
+  
+  <div class="brightness position-absolute t-center"></div>
+
+  <div class="container position-relative z-1 py-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-10 col-xl-9">
+        
+        <div class=" rounded-5 subscribe-card p-4 p-md-5 p-lg-5 text-center">
+          
+          <div class="sub-icon rounded-4 d-inline-flex align-items-center text-white justify-content-center mb-4">
+            <i class="fa-regular fa-envelope fa-xl"></i>
+          </div>
+
+          <h2 class="display-6 fw-bold text-white mb-3">
+            اشترك في <span class="sub-text">نشرتنا الإخبارية</span>
+          </h2>
+          
+          <p class="text-secondary fs-5 mb-5 mx-auto" >
+            احصل على نصائح التصوير الحصرية ودروس جديدة مباشرة في بريدك الإلكتروني
+          </p>
+
+          <form class="d-flex flex-column flex-sm-row gap-3 justify-content-center mx-auto mb-5"  (submit)="$event.preventDefault()">
+            <input type="email" class="form-control form-control-lg " placeholder="أدخل بريدك الإلكتروني" required>
+            <button type="submit" class="btn w-50 sub-btn btn-lg px-4 fw-bold text-white">اشترك الآن</button>
+          </form>
+
+          <div class="d-flex flex-wrap align-items-center justify-content-center gap-3 gap-md-4 text-secondary small fw-medium">
+            
+            <div class="d-flex align-items-center gap-3">
+              <div class="sub-avatar d-flex" >
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face" alt="User" class="rounded-circle position-relative">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=32&h=32&fit=crop&crop=face" alt="User" class="rounded-circle position-relative">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face" alt="User" class="rounded-circle position-relative">
+              </div>
+              <span>انضم لـ <span class="text-white fw-bold">+10,000</span> مصور</span>
+            </div>
+
+            <span class="d-none d-sm-inline opacity-50">•</span>
+            <span>بدون إزعاج</span>
+            
+            <span class="d-none d-sm-inline opacity-50">•</span>
+            <span>إلغاء الاشتراك في أي وقت</span>
+            
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

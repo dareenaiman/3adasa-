@@ -1,0 +1,46 @@
+.custom-navbar {
+  background-color: rgba(10, 10, 10, 0.85);  
+  backdrop-filter: blur(12px); 
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+}
+@media (min-width: 992px) {
+  .links-container {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+.nav-link {
+  color: #a3a3a3 !important;
+  transition: all 0.3s ease;
+}
+.nav-link:hover {
+  color: #fff !important;
+}
+.nav-link.active {
+  color: #ffffff !important;
+  background: linear-gradient(to left, #f97316, #ea580c);
+}
+.search-btn {
+  width: 42px;
+  transition: all 0.3s ease;
+}
+.search-btn:hover {
+  color: #ff9800 !important;
+  border: 1px solid #262626;
+}
+
+.gradient-orange {
+  background: linear-gradient(to left, #f97316, #ea580c);
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.gradient-orange:hover {
+  transform: translateY(-2px);
+  
+}
+

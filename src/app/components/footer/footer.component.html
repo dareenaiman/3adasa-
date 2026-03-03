@@ -1,0 +1,126 @@
+<footer class="position-relative  text-secondary overflow-hidden border-top sec-border">
+<!--   
+  <div class="glow-blob top-left-footer"></div>
+  <div class="glow-blob bottom-right-footer"></div> -->
+
+  <div class="container position-relative z-1 py-5">
+    <div class="row g-5">
+      
+      <div class="col-lg-4">
+        <a routerLink="/" class="d-flex align-items-center gap-3 mb-4 text-decoration-none group-hover">
+          <div class="logo rounded-3 d-flex align-items-center justify-content-center">
+            <span class="text-white fw-bold fs-4">ع</span>
+          </div>
+          <span class="fs-4 fw-bold text-white">عدسة</span>
+        </a>
+        <p class="small text-secondary mb-4 lh-lg pe-lg-4">
+          مدونة متخصصة في فن التصوير الفوتوغرافي، نشارك معكم أسرار المحترفين ونصائح عملية لتطوير مهاراتكم.
+        </p>
+        
+        <div class="d-flex gap-2">
+          <a href="#" class="social-icon rounded-3 d-flex align-items-center justify-content-center">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+          <a href="#" class="social-icon rounded-3 d-flex align-items-center justify-content-center">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="#" class="social-icon rounded-3 d-flex align-items-center justify-content-center">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+          <a href="#" class="social-icon rounded-3 d-flex align-items-center justify-content-center">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-4">
+        <h5 class="text-white fw-bold mb-4 d-flex align-items-center gap-2">
+          <span class="title-line"></span> استكشف
+        </h5>
+        <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+          <li>
+            <a routerLink="/" class="footer-link d-inline-flex align-items-center gap-2 text-decoration-none small">
+              <i class="fa-solid fa-chevron-left"></i> 
+              الرئيسية 
+               
+            </a>
+          </li>
+          <li>
+            <a routerLink="/blog" class="footer-link d-inline-flex align-items-center gap-2 text-decoration-none small">
+              <i class="fa-solid fa-chevron-left"></i> 
+              المدونة 
+              
+            </a>
+          </li>
+          <li>
+            <a routerLink="/about" class="footer-link d-inline-flex align-items-center gap-2 text-decoration-none small">
+              <i class="fa-solid fa-chevron-left"></i>
+              من نحن 
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-4">
+        <h5 class="text-white fw-bold mb-4 d-flex align-items-center gap-2">
+          <span class="title-line"></span> التصنيفات
+        </h5>
+        <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+          <li>
+            <a routerLink="/blog" [queryParams]="{ category: 'إضاءة' }" class="footer-link d-inline-flex align-items-center gap-2 text-decoration-none small">
+              <i class="fa-solid fa-chevron-left"></i>
+              إضاءة 
+            </a>
+          </li>
+          <li>
+            <a routerLink="/blog" [queryParams]="{ category: 'بورتريه' }" class="footer-link d-inline-flex align-items-center gap-2 text-decoration-none small">
+              <i class="fa-solid fa-chevron-left"></i> 
+              بورتريه 
+
+            </a>
+          </li>
+          <li>
+            <a routerLink="/blog" [queryParams]="{ category: 'مناظر طبيعية' }" class="footer-link d-inline-flex align-items-center gap-2 text-decoration-none small">
+              <i class="fa-solid fa-chevron-left"></i> 
+              مناظر طبيعية 
+              
+            </a>
+          </li>
+          <li>
+            <a routerLink="/blog" [queryParams]="{ category: 'تقنيات' }" class="footer-link d-inline-flex align-items-center gap-2 text-decoration-none small">
+              <i class="fa-solid fa-chevron-left"></i> 
+              تقنيات
+
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-4">
+        <h5 class="text-white fw-bold mb-4 d-flex align-items-center gap-2">
+          <span class="title-line"></span> ابقَ على اطلاع
+        </h5>
+        <p class="small text-secondary mb-3">اشترك للحصول على أحدث المقالات والتحديثات.</p>
+        <form (submit)="$event.preventDefault()">
+          <input type="email" class="form-control  text-white mb-2 py-2" placeholder="أدخل بريدك الإلكتروني" required>
+          <button type="submit" class="btn text-white rounded-4 w-100 fw-bold py-2">اشترك</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="border-top sec-border">
+    <div class="container py-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 text-center text-md-start" >
+        <p class="small text-secondary mb-0">
+          © 2026 عدسة. صُنع بكل <i class="fa-solid fa-heart"></i> جميع الحقوق محفوظة.
+        </p>
+        <div class="d-flex gap-4">
+          <a href="#" class="small text-secondary text-decoration-none footer-bottom-link">سياسة الخصوصية</a>
+          <a href="#" class="small text-secondary text-decoration-none footer-bottom-link">شروط الخدمة</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

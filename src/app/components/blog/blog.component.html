@@ -1,0 +1,273 @@
+<section class="position-relative overflow-hidden py-5">
+  <div class="bg-grid position-absolute top-0 start-0 w-100 h-100"></div>
+
+  <div class="brightness z-0 top-left-blog"></div>
+  <div class="brightness z-0 bottom-right-blog"></div>
+
+  <div
+    class="container position-relative z-1 py-5 text-center d-flex flex-column justify-content-center h-100"
+  >
+    <div
+      class="d-inline-flex align-items-center justify-content-center gap-2 mb-4 px-3 py-2 rounded-pill label mx-auto"
+    >
+      <i class="fa-regular fa-newspaper fa-flip-horizontal"></i>
+      <span class="fw-bold small">مدونتنا</span>
+    </div>
+
+    <h1 class="display-3 fw-bold text-white mb-4">
+      استكشف <span class="gradient-text">مقالاتنا</span>
+    </h1>
+
+    <p class="fs-5 text-secondary mx-auto mb-0">
+      اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث
+    </p>
+  </div>
+</section>
+
+<div class="z-3 filter border-bottom sec-border">
+  <div class="container py-3">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div class="position-relative w-100" style="max-width: 350px">
+        <input
+          type="search"
+          placeholder="ابحث في المقالات..."
+          class="form-control py-2 pe-4 ps-5"
+          (input)="onSearch($event)"
+        />
+        <i
+          class="fa-solid fa-magnifying-glass fa-xs position-absolute top-50 translate-middle-y text-secondary"
+        ></i>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a
+          routerLink="/blog"
+          class="btn articles-btn px-4 rounded-3"
+          [class.active-btn]="!currentCategory"
+        >
+          جميع المقالات
+        </a>
+
+        @for (cat of siteData.categories; track cat.name) {
+          <a
+            [routerLink]="['/blog']"
+            [queryParams]="{ category: cat.name }"
+            class="btn articles-btn px-4 rounded-3"
+            [class.active-btn]="currentCategory === cat.name"
+          >
+            {{ cat.name }}
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-5 mt-4">
+    <p class="text-secondary mb-0">
+      عرض <span class="fw-bold text-white">{{ filteredPosts.length }}</span> مقالات
+    </p>
+
+    <div class="d-flex align-items-center gap-2 dark-btn sec-border rounded-3 p-1">
+      <button
+        class="btn btn-sm border-0"
+        [class.btn-orange]="viewMode === 'grid'"
+        [class.text-white]="viewMode === 'grid'"
+        [class.text-secondary]="viewMode !== 'grid'"
+        [class.view-btn]="viewMode !== 'grid'"
+        (click)="viewMode = 'grid'"
+        title="عرض شبكي"
+        style="padding: 0.4rem 0.6rem"
+      >
+        <i class="fa-solid fa-border-all fs-6"></i>
+      </button>
+
+      <button
+        class="btn btn-sm border-0"
+        [class.btn-orange]="viewMode === 'list'"
+        [class.text-white]="viewMode === 'list'"
+        [class.text-secondary]="viewMode !== 'list'"
+        [class.view-btn]="viewMode !== 'list'"
+        (click)="viewMode = 'list'"
+        title="عرض قائمة"
+        style="padding: 0.4rem 0.6rem"
+      >
+        <i class="fa-solid fa-list fs-6"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    @if (filteredPosts.length === 0) {
+      <div class="col-12 text-center py-5">
+        <h4 class="text-secondary">لا توجد مقالات مطابقة للبحث.</h4>
+      </div>
+    }
+
+    @for (post of paginatedPosts; track post.slug) {
+      <div
+        [class]="
+          viewMode === 'grid'
+            ? 'article-container  col-md-6 col-lg-4'
+            : 'col-12 col-lg-10 mx-auto'
+        "
+      >
+        <article
+          class="article-card h-100 group bg-article rounded-4 overflow-hidden border sec-border"
+        >
+          <a
+            [routerLink]="['/blog', post.slug]"
+            class="d-flex h-100 "
+            [class.flex-column]="viewMode === 'grid'"
+            [class.flex-md-row]="viewMode === 'list'"
+          >
+            <div
+              class="position-relative overflow-hidden img-container flex-shrink-0"
+              [class.list-view-img]="viewMode === 'list'"
+              [class.grid-view-img]="viewMode === 'grid'"
+            >
+              <img
+                [src]="post.image"
+                [alt]="post.title"
+                class="w-100 h-100 object-fit-cover post-img"
+              />
+              <div class="img-opacity"></div>
+
+              @if (viewMode === 'grid') {
+                <div class="position-absolute top-0 end-0 m-3 z-2">
+                  <span class="post-cat">{{ post.category }}</span>
+                </div>
+              }
+            </div>
+
+            <div class="p-4 p-md-5 d-flex flex-column flex-grow-1 text-end ">
+              <div class="d-flex align-items-center flex-wrap gap-3 text-secondary small mb-3">
+                @if (viewMode === 'list') {
+                  <span
+                    class="badge rounded-pill px-3 py-2 fw-bold"
+                    style="background-color: #d95e14; color: white"
+                  >
+                    {{ post.category }}
+                  </span>
+                }
+
+                <span class="d-flex align-items-center gap-2">
+                  <i class="fa-regular fa-clock"></i> {{ post.readTime }}
+                </span>
+
+                @if (viewMode === 'list') {
+                  <span class="d-flex align-items-center gap-2">
+                    <i class="fa-regular fa-calendar"></i> {{ post.date }}
+                  </span>
+                } @else {
+                  <span class="d-none d-sm-inline opacity-50">•</span>
+                  <span>{{ post.date }}</span>
+                }
+              </div>
+
+              <h3
+                class="fw-bold text-white mb-3 title-article"
+                [class.fs-4]="viewMode === 'list'"
+                [class.fs-5]="viewMode === 'grid'"
+              >
+                {{ post.title }}
+              </h3>
+
+              <p
+                class="text-secondary mb-4"
+                [class.small]="viewMode === 'grid'"
+                style="line-height: 1.8"
+              >
+                {{ post.excerpt }}
+              </p>
+
+              <div
+                class="mt-auto pt-4 border-top sec-border d-flex justify-content-between align-items-center"
+              >
+                @if (viewMode === 'grid') {
+                  <div class="d-flex align-items-center gap-3">
+                    <img
+                      [src]="post.author.avatar"
+                      class="rounded-circle border border-secondary"
+                      width="36"
+                      height="36"
+                      style="object-fit: cover"
+                    />
+                    <div class="text-end">
+                      <p class="mb-0 text-white small fw-bold">{{ post.author.name }}</p>
+                      <p class="mb-0 text-secondary" style="font-size: 0.7rem">
+                        {{ post.author.role }}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="article-arrow align-items-center justify-content-center d-flex">
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </div>
+                } @else {
+                  <div class="d-flex align-items-center gap-3">
+                    <img
+                      [src]="post.author.avatar"
+                      class="rounded-circle"
+                      width="46"
+                      height="46"
+                      style="object-fit: cover"
+                    />
+                    <div class="text-end">
+                      <p class="mb-0 text-white small fw-bold">{{ post.author.name }}</p>
+                      <p class="mb-0 text-secondary" style="font-size: 0.75rem">
+                        {{ post.author.role }}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div
+                    class="fw-bold d-flex align-items-center gap-2 "
+                    style="color: #f97316"
+                  >
+                    اقرأ المقال <i class="fa-solid fa-arrow-left mt-1"></i>
+                  </div>
+                }
+              </div>
+            </div>
+          </a>
+        </article>
+      </div>
+    }
+  </div>
+
+  @if (totalPages > 1) {
+    <div class="d-flex flex-column align-items-center mt-5 pt-4 border-top sec-border">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <button
+          class="page-btn"
+          [disabled]="currentPage === 1"
+          (click)="changePage(currentPage - 1)"
+        >
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        @for (page of pagesArray; track page) {
+          <button
+            class="page-btn fw-bold"
+            [class.active]="page === currentPage"
+            (click)="changePage(page)"
+          >
+            {{ page }}
+          </button>
+        }
+
+        <button
+          class="page-btn"
+          [disabled]="currentPage === totalPages"
+          (click)="changePage(currentPage + 1)"
+        >
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </div>
+
+      <p class="text-secondary small mt-2 mb-0">صفحة {{ currentPage }} من {{ totalPages }}</p>
+    </div>
+  }
+</div>

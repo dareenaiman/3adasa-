@@ -1,0 +1,54 @@
+<nav class="navbar navbar-expand-lg fixed-top custom-navbar" >
+  <div class="container">
+    
+    <a class=" d-flex align-items-center gap-3" routerLink="/">
+      <div class="position-relative overflow-hidden ">
+        <img alt="Logo" width="45" class="object-fit-cover" src="../../../../imgs/logo-GdqARQRt.webp">
+      </div>
+      <div class="d-flex flex-column">
+        <span class="fw-bold text-white mb-1 fs-5">عدسة</span>
+        <span style="font-size: 0.75rem; color: #ff9800;">عالم التصوير الفوتوغرافي</span>
+      </div>
+    </a>
+
+    <button class="navbar-toggler  border-0 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas" aria-label="Toggle navigation">
+      <i class="fa-solid fa-bars text-secondary fa-s"></i>
+    </button>
+
+    <div class="offcanvas offcanvas-end " tabindex="-1" id="navbarOffcanvas" aria-labelledby="navbarOffcanvasLabel">
+      
+      <div class="offcanvas-header  border-bottom border-secondary">
+        <h5 class="offcanvas-title text-white fw-bold" id="navbarOffcanvasLabel">عدسة</h5>
+        <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      
+      <div class="offcanvas-body align-items-center">
+        
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1 gap-lg-3 links-container border-2 rounded-pill p-2">
+          <li class="nav-item">
+            <a class="nav-link fw-medium rounded-pill px-4 text-center" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">الرئيسية</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium rounded-pill px-4 text-center" routerLink="blog" routerLinkActive="active">المدونة</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium rounded-pill px-4 text-center" routerLink="/uss" routerLinkActive="active">من نحن</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center justify-content-center gap-3 mt-4 mt-lg-0">
+          
+          <button class="btn search-btn d-flex text-secondary align-items-center justify-content-center" >
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          
+          <a routerLink="/blog" class="btn gradient-orange rounded-pill px-4 py-2 fw-bold text-white text-decoration-none">
+            ابدأ القراءة
+          </a>
+          
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</nav>

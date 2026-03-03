@@ -1,0 +1,238 @@
+ @if (currentPost) {
+  <article class=" min-vh-100" >
+    
+    <div class="position-relative article-contaniner overflow-hidden">
+      <img [src]="currentPost.image" [alt]="currentPost.title" class="position-absolute inset-0 w-100 h-100 object-fit-cover">
+      <div class="position-absolute inset-0 bg-gradient-to-t from-dark-custom via-dark-50 to-transparent"></div>
+      <div class="position-absolute inset-0 bg-gradient-to-r from-dark-30 to-transparent"></div>
+      
+      <div class="position-absolute top-0 end-0 m-4 m-md-5 z-3">
+        <nav class="d-inline-flex align-items-center gap-2 px-3 py-2 bg-black-30 backdrop-blur rounded-pill text-sm border border-white-10" >
+          <a routerLink="/" class="text-white-50 hover-text-white">
+            <i class="fa-solid fa-home"></i>
+          </a>
+          <i class="fa-solid fa-chevron-left text-secondary" style="font-size: 0.7rem;"></i>
+          <a routerLink="/blog" class="text-secondary   hover-text-white">المدونة</a>
+          <i class="fa-solid fa-chevron-left text-secondary" style="font-size: 0.7rem;"></i>
+          <span class="txt-orange fw-medium text-truncate" style="max-width: 150px;">{{ currentPost.category }}</span>
+        </nav>
+      </div>
+
+      <div class="position-absolute bottom-0 start-0 end-0 p-4 p-md-5 z-3">
+        <div class="container" >
+          <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+            <a [routerLink]="['/blog']" [queryParams]="{ category: currentPost.category }" 
+               class="badge bg-orange text-white  rounded-pill px-3 py-2 bg-orange transition-colors">
+              {{ currentPost.category }}
+            </a>
+            <div class="d-flex items-center gap-4 text-white text-sm">
+              <span class="d-flex align-items-center gap-2"><i class="fa-regular fa-calendar"></i> {{ currentPost.date }}</span>
+              <span class="d-flex align-items-center gap-2"><i class="fa-regular fa-clock"></i> {{ currentPost.readTime }}</span>
+            </div>
+          </div>
+          <h1 class="display-4 fw-bold text-white mb-4" style="font-family: 'Cairo', sans-serif;">
+            {{ currentPost.title }}
+          </h1>
+          <div class="d-inline-flex align-items-center gap-3 p-3 bg-white-5 backdrop-blur rounded-4 border border-white-10">
+            <img [src]="currentPost.author.avatar" [alt]="currentPost.author.name" class="rounded-circle object-fit-cover author-avatar" width="50" height="50">
+            <div>
+              <p class="fw-bold text-white mb-0">{{ currentPost.author.name }}</p>
+              <p class="text-sm text-secondary mb-0">{{ currentPost.author.role }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    @if (currentPost) {
+    <div class="container py-5" >
+      <div class="row g-5">
+        
+        <div class="col-lg-8 order-2 order-lg-1">
+          
+
+
+          <div class="p-4 bg-gradient-orange-soft rounded-4 border border-orange-20 mb-5">
+            <p class="fs-5 text-white fst-italic">
+              "{{ currentPost.excerpt }}"
+            </p>
+          </div>
+          
+          <div class="prose-custom text-white" >
+  
+  <p class="fs-5 mb-5">{{ currentPost.intro }}</p>
+  
+  @for (sec of currentPost.sections; track sec.id) {
+    <h2 [id]="sec.id" class="h3 fw-bold text-white mt-5 mb-4 d-flex align-items-center gap-3 scroll-mt-24">
+      <span class="icon-box-orange"><i class="fa-solid" [class]="sec.icon"></i></span>
+      {{ sec.title }}
+    </h2>
+    <p class="fs-5 mb-5">{{ sec.content }}</p>
+  }
+
+</div>
+
+
+
+          <div class="mt-5 p-4 bg-dark-card rounded-4 border sec-border">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="icon-box-orange"><i class="fa-solid fa-tags"></i></div>
+              <h3 class="fw-bold text-white mb-0">الوسوم</h3>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="tag-badge">#{{ currentPost.category }}</span>
+              <span class="tag-badge">#تصوير_احترافي</span>
+              <span class="tag-badge">#نصائح_للمصورين</span>
+            </div>
+          </div>
+
+
+
+        <div class="mt-4 p-4 bg-dark-card rounded-4 border sec-border">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-4">
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-box-orange"><i class="fa-solid fa-share-nodes"></i></div>
+              <h3 class="fw-bold text-white mb-0">شارك المقال</h3>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="social-btn link"><i class="fa-solid fa-link"></i></button>
+              <button class="social-btn whatsapp"><i class="fa-brands fa-whatsapp"></i></button>
+              <button class="social-btn linkedin"><i class="fa-brands fa-linkedin-in"></i></button>
+              <button class="social-btn x"><i class="fa-brands fa-x-twitter"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 p-4 p-md-5 bg-dark-card rounded-4 border sec-border">
+          <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-4">
+            <img [src]="currentPost.author.avatar" [alt]="currentPost.author.name" class="rounded-4 object-fit-cover author-avatar" width="96" >
+            <div class="text-center text-sm-end flex-grow-1">
+              <span class="txt-orange small fw-bold text-uppercase d-block mb-1">كاتب المقال</span>
+              <h3 class="fw-bold text-white mb-1">{{ currentPost.author.name }}</h3>
+              <p class="text-secondary small mb-3">{{ currentPost.author.role }}</p>
+              <p class="text-white small mb-0" >{{ currentPost.author.bio }}</p>
+            </div>
+          </div>
+        </div>
+
+
+        </div>
+
+        <aside class="col-lg-4 order-1 order-lg-2">
+          <div class="sticky-lg-top" style="top: 100px;">
+            
+            <div class="p-4 bg-dark-card rounded-4 border sec-border mb-4">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="icon-box-orange"><i class="fa-solid fa-list"></i></div>
+                <h3 class="fw-bold text-white mb-0">محتويات المقال</h3>
+              </div>
+          
+
+<nav class="d-flex flex-column gap-2">
+              @for (sec of currentPost.sections; track sec.id; let i = $index) {
+                
+                <a href="javascript:void(0)" (click)="scrollToSection(sec.id, $event)" class="sidebar-link group">
+                  <span class="sidebar-number">{{ i + 1 }}</span> {{ sec.title }}
+                </a>
+                
+              }
+            </nav>
+
+            </div>
+
+<div class="p-4 bg-dark-card rounded-4 border sec-border mb-4">
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="text-center p-3  rounded-3 h-100">
+                  <i class="fa-regular fa-clock txt-orange fs-4 mb-2"></i>
+                  <p class="text-white fw-bold mb-1 fs-6">{{ currentPost.readTime }}</p>
+                  <p class="text-secondary mb-0" style="font-size: 0.75rem;">وقت القراءة</p>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="text-center p-3  rounded-3 h-100">
+                  <i class="fa-regular fa-calendar txt-orange fs-4 mb-2"></i>
+                  <p class="text-white fw-bold mb-1 fs-6">{{ currentPost.date }}</p>
+                  <p class="text-secondary mb-0" style="font-size: 0.75rem;">تاريخ النشر</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 bg-gradient-orange-soft rounded-4 border border-orange-20">
+            <div class="text-center">
+              <div class="icon-box-orange mx-auto mb-3" style="width: 56px; height: 56px;">
+                <i class="fa-solid fa-envelope fs-4"></i>
+              </div>
+              <h4 class="fw-bold text-white mb-2">لا تفوّت جديدنا</h4>
+              <p class="text-secondary small mb-4">اشترك للحصول على أحدث المقالات</p>
+              <a routerLink="/blog" class="btn w-100 fw-bold rounded-3 py-3 text-white border-0 transition-colors" style="background-color: #f97316;">
+                تصفح المزيد
+              </a>
+            </div>
+          </div>
+
+          </div>
+        </aside>
+      </div>
+    </div>
+  }
+    <div class="container py-5 mt-5 border-top sec-border" >
+      
+      <div class="d-flex justify-content-between align-items-center mb-5">
+        <div class="d-flex align-items-center gap-3">
+          <div class="icon-box-orange" style="width: 50px; height: 50px;">
+            <i class="fa-solid fa-images fs-5"></i>
+          </div>
+          <div>
+            <h2 class="fw-bold text-white mb-1 fs-3">مقالات قد تعجبك</h2>
+            <p class="text-secondary small mb-0">استكشف المزيد من المحتوى المميز</p>
+          </div>
+        </div>
+        <a routerLink="/blog" class="txt-orange  fw-bold hover-text-orange d-flex align-items-center gap-2 transition-colors">
+          عرض الكل <i class="fa-solid fa-arrow-left mt-1"></i>
+        </a>
+      </div>
+
+      <div class="row g-4">
+        @for (post of relatedPosts; track post.slug) {
+          <div class="col-md-4">
+            <a [routerLink]="['/blog', post.slug]" class="card-related d-block text-decoration-none h-100 rounded-4 overflow-hidden position-relative bg-dark-card border sec-border">
+              
+              <div class="position-relative img-container ">
+                <img [src]="post.image" [alt]="post.title" class="w-100 h-100 object-fit-cover transition-transform">
+                <div class="img-opacity"></div>
+                <span class="badge bg-warning position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill shadow-sm">{{ post.category }}</span>
+              </div>
+              
+              <div class="p-4 d-flex flex-column" style="min-height: 150px;">
+                <h3 class="fw-bold text-white fs-5 mb-auto title-hover " >
+                  {{ post.title }}
+                </h3>
+                
+                <div class="d-flex justify-content-between align-items-center text-secondary small mt-4 pt-3 border-top related">
+                  <span class="d-flex align-items-center gap-2">
+                    <img [src]="post.author.avatar" [alt]="post.author.name" class="rounded-circle object-fit-cover" width="24" height="24">
+                    {{ post.author.name }}
+                  </span>
+                  <span class="d-flex align-items-center gap-1">
+                    {{ post.readTime }}
+                  </span>
+                </div>
+              </div>
+
+            </a>
+          </div>
+        }
+
+        @if (relatedPosts.length === 0) {
+          <div class="col-12 text-center py-5">
+            <p class="text-secondary fs-5">جاري إضافة مقالات مشابهة قريباً...</p>
+          </div>
+        }
+      </div>
+
+    </div>
+
+  </article>
+} 
+
